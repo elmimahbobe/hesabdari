@@ -1,0 +1,100 @@
+#include <iostream>
+#include <vector>
+#include <string>
+
+using namespace std;
+
+class Transaction {
+public:
+    string type;   // income or expense
+    string title;
+    double amount;
+
+    Transaction(string t, string tt, double a)
+        : type(t), title(tt), amount(a) {}
+};
+
+class AccountingSystem {
+private:
+    vector<Transaction> transactions;
+
+public:
+    void addTransaction(string type) {
+        string title;
+        double amount;
+
+        cout << "عنوان تراکنش: ";
+        cin.ignore();
+        getline(cin, title);
+
+        cout << "مبلغ: ";
+        cin >> amount;
+
+        transactions.push_back(Transaction(type, title, amount));
+        cout << "✔ تراکنش ثبت شد.\n";
+    }
+
+    void showTransactions() {
+        if (transactions.empty()) {
+            cout << "هیچ تراکنشی ثبت نشده.\n";
+            return;
+        }
+
+        cout << "\n📌 لیست تراکنش‌ها:\n";
+        for (int i = 0; i < transactions.size(); i++) {
+            cout << i + 1 << ". "
+                 << "[" << transactions[i].type << "] "
+                 << transactions[i].title
+                 << " - " << transactions[i].amount
+                 << " تومان\n";
+        }
+    }
+
+    void showBalance() {
+        double balance = 0;
+        for (auto &t : transactions) {
+            if (t.type == "درآمد")
+                balance += t.amount;
+            else
+                balance -= t.amount;
+        }
+
+        cout << "\n💰 موجودی فعلی: " << balance << " تومان\n";
+    }
+};
+
+int main() {
+    AccountingSystem system;
+    int choice;
+
+    while (true) {
+        cout << "\n==== برنامه حسابداری ساده ====\n";
+        cout << "1. ثبت درآمد\n";
+        cout << "2. ثبت هزینه\n";
+        cout << "3. مشاهده تراکنش‌ها\n";
+        cout << "4. مشاهده موجودی کل\n";
+        cout << "5. خروج\n";
+        cout << "انتخاب کنید: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1:
+                system.addTransaction("درآمد");
+                break;
+            case 2:
+                system.addTransaction("هزینه");
+                break;
+            case 3:
+                system.showTransactions();
+                break;
+            case 4:
+                system.showBalance();
+                break;
+            case 5:
+                cout << "خروج از برنامه...\n";
+                return 0;
+            default:
+                cout << "❌ گزینه نامعتبر!\n";
+        }
+    }
+}
